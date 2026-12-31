@@ -35,17 +35,30 @@ video_path = os.path.join(
     BASE_DIR,
     "balloongame.mp4"
 )
+video_path = os.path.join(
+    BASE_DIR,
+    "balloongame.mp4"
+)
 
-# Read video
+# Check whether video exists
+if not os.path.exists(video_path):
+
+    st.error(
+        f"Video file not found: {video_path}"
+    )
+
+    st.stop()
+
+# Read video only once
 with open(video_path, "rb") as video_file:
-    video_bytes = video_file.read()
-# Read video file
-video_path = "balloongame.mp4"
 
-with open(video_path, "rb") as video_file:
     video_bytes = video_file.read()
 
-video_base64 = base64.b64encode(video_bytes).decode()
+# Convert video into Base64
+video_base64 = base64.b64encode(
+    video_bytes
+).decode("utf-8")
+
 
 # Background video
 st.markdown(
