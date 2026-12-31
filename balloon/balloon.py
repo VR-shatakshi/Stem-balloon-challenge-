@@ -25,6 +25,20 @@ st.set_page_config(
 import streamlit as st
 import base64
 
+import os
+
+# Get the folder where balloon.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Video file path
+video_path = os.path.join(
+    BASE_DIR,
+    "balloongame.mp4"
+)
+
+# Read video
+with open(video_path, "rb") as video_file:
+    video_bytes = video_file.read()
 # Read video file
 video_path = "balloongame.mp4"
 
