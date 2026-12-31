@@ -1,7 +1,9 @@
 streamlit
 streamlit-webrtc
 opencv-python-headless
+cvzone
 mediapipe
 numpy
 av
+pandas
 streamlit-autorefresh
