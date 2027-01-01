@@ -1,5 +1,6 @@
 
 import streamlit as st
+import requests
 import cv2
 import random
 import time
@@ -15,6 +16,30 @@ from streamlit_autorefresh import st_autorefresh
 
 
 # ---------------- PAGE SETTINGS ----------------
+
+@st.cache_data(ttl=3600)
+def get_ice_servers():
+
+    key_id = st.secrets["TURN_KEY_ID"]
+    secret = st.secrets["TURN_KEY_API_TOKEN"]
+
+    response = requests.post(
+        f"https://rtc.live.cloudflare.com/v1/turn/keys/{key_id}/credentials/generate-ice-servers",
+
+        headers={
+            "Authorization": f"Bearer {secret}"
+        },
+
+        json={
+            "ttl": 7200
+        },
+
+        timeout=15
+    )
+
+    response.raise_for_status()
+
+    return response.json()["iceServers"]
 
 st.set_page_config(
     page_title="STEM Balloon Challenge",
@@ -861,15 +886,10 @@ if student_name:
                 "video": True,
                 "audio": False
             },
-             rtc_configuration={
-            "iceServers": [
-                {
-                    "urls": [
-                        "stun:stun.relay.metered.ca:80"
-                    ]
-                }
-            ]
-        },
+      
+               rtc_configuration={
+              "iceServers": get_ice_servers()
+          },
             async_processing=True
         )
 
