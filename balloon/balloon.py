@@ -865,7 +865,7 @@ if student_name:
             "iceServers": [
                 {
                     "urls": [
-                        "stun:stun.l.google.com:19302"
+                        "stun:stun.relay.metered.ca:80"
                     ]
                 }
             ]
